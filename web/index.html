@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PsyNotes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #131314;
+      --bg-surface: #1e1f20;
+      --bg-elevated: #282a2c;
+      --bg-hover: #333537;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #e3e3e3;
+      --text-secondary: #a8abb0;
+      --text-muted: #74777d;
+      --accent-blue: #8ab4f8;
+      --accent-violet: #c58af9;
+      --accent-gradient: linear-gradient(135deg, #4f8cff 0%, #9b72cb 55%, #d96570 100%);
+      --pill-bg: rgba(138, 180, 248, 0.14);
+      --pill-border: rgba(138, 180, 248, 0.34);
+      --highlight-bg: rgba(197, 138, 249, 0.28);
+      --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --radius-pill: 999px;
+      --radius-card: 16px;
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #f6f8fc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #eef2f8;
+      --bg-hover: #e2e8f2;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text-primary: #1f1f1f;
+      --text-secondary: #5f6368;
+      --text-muted: #80868b;
+      --accent-blue: #1a73e8;
+      --accent-violet: #7c3aed;
+      --pill-bg: rgba(26, 115, 232, 0.1);
+      --pill-border: rgba(26, 115, 232, 0.28);
+      --highlight-bg: rgba(155, 114, 203, 0.24);
+      --shadow-popover: 0 10px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Vazirmatn', 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      background: var(--bg-base);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--accent-gradient);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 12px rgba(155, 114, 203, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: #ffffff;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      user-select: none;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+    }
+
+    .status-dot.saving {
+      background: #fbbf24;
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.65);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 30px;
+      min-width: 30px;
+      padding: 0 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .icon-btn.active {
+      background: var(--pill-bg);
+      color: var(--accent-blue);
+      border-color: var(--pill-border);
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      background: var(--bg-base);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .note-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .note-tab:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .note-tab.active {
+      background: var(--pill-bg);
+      border-color: var(--pill-border);
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .tab-close {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      font-size: 12px;
+      line-height: 1;
+      opacity: 0.6;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .tab-close:hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .add-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .add-tab-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-style: solid;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .toolbar-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .select-pill {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .select-pill:hover, .select-pill:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .select-pill option {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .size-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 4px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .size-control .icon-btn {
+      height: 24px;
+      min-width: 24px;
+      padding: 0;
+    }
+
+    .size-select {
+      height: 24px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .size-select option {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .color-wrap {
+      position: relative;
+    }
+
+    .color-indicator {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--text-primary);
+    }
+
+    .color-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 40;
+      width: 214px;
+      padding: 12px;
+      border-radius: var(--radius-card);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-popover);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .color-popover.open {
+      display: flex;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .swatch:hover {
+      transform: scale(1.12);
+      border-color: var(--text-primary);
+    }
+
+    .custom-color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .custom-color-row input[type="color"] {
+      width: 32px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .reset-color-btn {
+      font-size: 11px;
+      color: var(--accent-blue);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-family: inherit;
+    }
+
+    .reset-color-btn:hover {
+      text-decoration: underline;
+    }
+
+    .dir-btn {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dir-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .dir-btn.active {
+      background: var(--accent-gradient);
+      color: #ffffff;
+    }
+
+    .link-import-btn {
+      background: var(--pill-bg);
+      color: var(--accent-blue);
+      border: 1px solid var(--pill-border);
+      padding: 0 12px;
+      height: 28px;
+    }
+
+    .link-import-btn:hover {
+      background: rgba(138, 180, 248, 0.24);
+      color: var(--accent-blue);
+    }
+
+    .editor-shell {
+      flex: 1;
+      min-height: 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .editor-card {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .editor-card:focus-within {
+      border-color: var(--pill-border);
+    }
+
+    .editor {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 20px 24px;
+      outline: none;
+      font-family: 'Vazirmatn', 'Inter', 'Noto Sans Arabic', 'Tahoma', sans-serif;
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .editor:empty::before {
+      content: attr(data-placeholder);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: block;
+    }
+
+    .editor p, .editor div, .editor li {
+      margin-bottom: 0.45em;
+      unicode-bidi: plaintext;
+    }
+
+    .editor ul {
+      padding-inline-start: 24px;
+      margin: 6px 0;
+    }
+
+    .editor a.psy-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 10px;
+      margin: 0 2px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-size: 0.92em;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .editor a.psy-link:hover {
+      background: rgba(138, 180, 248, 0.26);
+    }
+
+    .editor::-webkit-scrollbar,
+    .dock-list::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    .editor::-webkit-scrollbar-track,
+    .dock-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .editor::-webkit-scrollbar-thumb,
+    .dock-list::-webkit-scrollbar-thumb {
+      background: var(--bg-hover);
+      border-radius: 99px;
+    }
+
+    .links-dock {
+      flex-shrink: 0;
+      margin: 0 16px 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .dock-header:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .dock-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dock-count {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      color: var(--accent-blue);
+    }
+
+    .dock-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 4px 14px 12px;
+      max-height: 98px;
+      overflow-y: auto;
+    }
+
+    .links-dock.collapsed .dock-list {
+      display: none;
+    }
+
+    .dock-empty {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 2px 0;
+    }
+
+    .dock-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      max-width: 100%;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .dock-chip:hover {
+      border-color: var(--pill-border);
+    }
+
+    .dock-chip a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 240px;
+    }
+
+    .dock-chip a:hover {
+      text-decoration: underline;
+    }
+
+    .chip-domain {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .chip-remove {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .chip-remove:hover {
+      color: #f87171;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 16px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .footer-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-popover);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .field input {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .modal-error {
+      font-size: 12px;
+      color: #f87171;
+      min-height: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--accent-gradient);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+          </svg>
+        </div>
+        <span class="brand-name">PsyNotes</span>
+        <span class="brand-badge">VST3</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="status-pill" id="syncStatus">
+          <span class="status-dot" id="syncDot"></span>
+          <span id="syncText">Ready</span>
+        </div>
+        <button class="icon-btn" id="themeToggle" title="Toggle Dark / Light theme" aria-label="Toggle theme">
+          <svg id="themeIcon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs-bar" id="tabsBar" aria-label="Note tabs"></nav>
+
+    <section class="toolbar" aria-label="Formatting controls">
+      <select class="select-pill" id="fontFamily" title="Font family">
+        <option value="'Vazirmatn', 'Inter', 'Noto Sans Arabic', 'Tahoma', sans-serif">Vazirmatn (Farsi + Sans)</option>
+        <option value="'Inter', 'Vazirmatn', 'Segoe UI', sans-serif">Inter (Modern Sans)</option>
+        <option value="'Noto Sans Arabic', 'Vazirmatn', 'Tahoma', sans-serif">Noto Sans Arabic</option>
+        <option value="Georgia, 'Vazirmatn', serif">Georgia (Serif)</option>
+        <option value="'JetBrains Mono', 'Vazirmatn', monospace">JetBrains Mono</option>
+        <option value="system-ui, 'Tahoma', 'Geeza Pro', sans-serif">System Default</option>
+      </select>
+
+      <div class="size-control" title="Font size">
+        <button class="icon-btn" id="sizeDec" type="button" aria-label="Decrease font size">−</button>
+        <select class="size-select" id="fontSize">
+          <option value="12">12px</option>
+          <option value="14">14px</option>
+          <option value="16" selected>16px</option>
+          <option value="18">18px</option>
+          <option value="20">20px</option>
+          <option value="24">24px</option>
+          <option value="28">28px</option>
+          <option value="32">32px</option>
+          <option value="40">40px</option>
+          <option value="48">48px</option>
+        </select>
+        <button class="icon-btn" id="sizeInc" type="button" aria-label="Increase font size">+</button>
+      </div>
+
+      <div class="color-wrap">
+        <button class="icon-btn" id="colorBtn" type="button" title="Text color">
+          <span class="color-indicator" id="colorDot"></span>
+          <span>Color</span>
+        </button>
+        <div class="color-popover" id="colorPopover">
+          <div class="swatch-grid" id="swatchGrid"></div>
+          <div class="custom-color-row">
+            <button type="button" class="reset-color-btn" id="resetColorBtn">Theme default</button>
+            <input type="color" id="customColor" value="#8ab4f8" title="Custom text color" />
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <button class="icon-btn" id="btnBold" type="button" title="Bold (Ctrl+B)"><b>B</b></button>
+        <button class="icon-btn" id="btnItalic" type="button" title="Italic (Ctrl+I)"><i>I</i></button>
+        <button class="icon-btn" id="btnUnderline" type="button" title="Underline (Ctrl+U)"><u>U</u></button>
+        <button class="icon-btn" id="btnHighlight" type="button" title="Highlight text">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+        </button>
+        <button class="icon-btn" id="btnList" type="button" title="Bullet list">
+          <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="toolbar-group" role="group" aria-label="Text direction">
+        <button class="dir-btn active" data-dir="auto" type="button" title="Automatic BiDi (English + Farsi)">Auto</button>
+        <button class="dir-btn" data-dir="ltr" type="button" title="Left-to-Right">LTR</button>
+        <button class="dir-btn" data-dir="rtl" type="button" title="Right-to-Left (Farsi / Persian)">RTL</button>
+      </div>
+
+      <button class="icon-btn link-import-btn" id="btnLink" type="button" title="Import HTTPS Link (Ctrl+K)">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+        <span>HTTPS Link</span>
+      </button>
+    </section>
+
+    <main class="editor-shell">
+      <div class="editor-card">
+        <div
+          id="editor"
+          class="editor"
+          contenteditable="true"
+          spellcheck="true"
+          dir="auto"
+          data-placeholder="Write mix notes, arrangement ideas, or یادداشت و ترانه‌های خود را اینجا بنویسید..."
+        ></div>
+      </div>
+    </main>
+
+    <aside class="links-dock" id="linksDock">
+      <div class="dock-header" id="dockToggle">
+        <div class="dock-title-wrap">
+          <span>Imported HTTPS Links</span>
+          <span class="dock-count" id="dockCount">0</span>
+        </div>
+        <span id="dockChevron">▾</span>
+      </div>
+      <div class="dock-list" id="dockList"></div>
+    </aside>
+
+    <footer class="footer">
+      <div class="footer-group">
+        <span id="wordCount">0 words</span>
+        <span id="charCount">0 chars</span>
+      </div>
+      <div class="footer-group">
+        <span id="dirLabel">Direction: BiDi Auto</span>
+        <span>Double-click a tab to rename</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="linkModal" role="dialog" aria-modal="true" aria-labelledby="linkModalTitle">
+    <div class="modal">
+      <h3 id="linkModalTitle">Import HTTPS Link</h3>
+      <div class="field">
+        <label for="linkUrlInput">HTTPS URL (required)</label>
+        <input type="url" id="linkUrlInput" placeholder="https://example.com/reference-track" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="linkLabelInput">Display Label (optional — supports Farsi & English)</label>
+        <input type="text" id="linkLabelInput" placeholder="Reference mix / لینک نمونه" autocomplete="off" />
+      </div>
+      <div class="modal-error" id="linkError"></div>
+      <div class="modal-actions">
+        <button class="btn" id="linkCancel" type="button">Cancel</button>
+        <button class="btn" id="linkPinOnly" type="button">Pin to Dock</button>
+        <button class="btn btn-primary" id="linkInsertAndPin" type="button">Insert in Note</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'psynotes_vst_state_v2';
+      const isJuce = Boolean(window.__JUCE__ && window.__JUCE__.backend);
+
+      const SWATCHES = [
+        '#e3e3e3', '#a8abb0', '#1f1f1f', '#8ab4f8', '#60a5fa',
+        '#c58af9', '#a78bfa', '#f472b6', '#fbbf24', '#34d399'
+      ];
+
+      const DEFAULT_FONT = "'Vazirmatn', 'Inter', 'Noto Sans Arabic', 'Tahoma', sans-serif";
+
+      const defaultState = () => ({
+        theme: 'dark',
+        dockCollapsed: false,
+        activeTabId: 'tab-1',
+        tabs: [
+          {
+            id: 'tab-1',
+            title: 'Session Notes',
+            html: '',
+            fontFamily: DEFAULT_FONT,
+            fontSize: 16,
+            textColor: null,
+            direction: 'auto'
+          },
+          {
+            id: 'tab-2',
+            title: 'Lyrics / ترانه',
+            html: '',
+            fontFamily: DEFAULT_FONT,
+            fontSize: 18,
+            textColor: null,
+            direction: 'rtl'
+          }
+        ],
+        links: []
+      });
+
+      let state = defaultState();
+      let saveTimer = null;
+      let savedSelection = null;
+
+      const editor = document.getElementById('editor');
+      const tabsBar = document.getElementById('tabsBar');
+      const fontFamilySel = document.getElementById('fontFamily');
+      const fontSizeSel = document.getElementById('fontSize');
+      const sizeDecBtn = document.getElementById('sizeDec');
+      const sizeIncBtn = document.getElementById('sizeInc');
+      const colorBtn = document.getElementById('colorBtn');
+      const colorDot = document.getElementById('colorDot');
+      const colorPopover = document.getElementById('colorPopover');
+      const swatchGrid = document.getElementById('swatchGrid');
+      const customColor = document.getElementById('customColor');
+      const resetColorBtn = document.getElementById('resetColorBtn');
+      const themeToggle = document.getElementById('themeToggle');
+      const syncDot = document.getElementById('syncDot');
+      const syncText = document.getElementById('syncText');
+      const linksDock = document.getElementById('linksDock');
+      const dockToggle = document.getElementById('dockToggle');
+      const dockList = document.getElementById('dockList');
+      const dockCount = document.getElementById('dockCount');
+      const dockChevron = document.getElementById('dockChevron');
+      const wordCountEl = document.getElementById('wordCount');
+      const charCountEl = document.getElementById('charCount');
+      const dirLabelEl = document.getElementById('dirLabel');
+      const dirBtns = Array.from(document.querySelectorAll('.dir-btn'));
+
+      const linkModal = document.getElementById('linkModal');
+      const linkUrlInput = document.getElementById('linkUrlInput');
+      const linkLabelInput = document.getElementById('linkLabelInput');
+      const linkError = document.getElementById('linkError');
+
+      function getActiveTab() {
+        return state.tabs.find(t => t.id === state.activeTabId) || state.tabs[0];
+      }
+
+      function setSyncStatus(saving) {
+        if (saving) {
+          syncDot.classList.add('saving');
+          syncText.textContent = 'Saving…';
+        } else {
+          syncDot.classList.remove('saving');
+          syncText.textContent = isJuce ? 'Synced with DAW' : 'Saved locally';
+        }
+      }
+
+      function saveNow() {
+        clearTimeout(saveTimer);
+        const tab = getActiveTab();
+        if (tab) tab.html = editor.innerHTML;
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+
+        if (isJuce) {
+          try {
+            window.__JUCE__.backend.emitEvent('saveState', state);
+          } catch (_) {}
+        }
+        setSyncStatus(false);
+      }
+
+      function scheduleSave() {
+        setSyncStatus(true);
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveNow, 250);
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+      }
+
+      function applyDirection(dir) {
+        const tab = getActiveTab();
+        if (!tab) return;
+        tab.direction = dir;
+        editor.setAttribute('dir', dir);
+        editor.style.textAlign = dir === 'rtl' ? 'right' : dir === 'ltr' ? 'left' : 'start';
+        dirBtns.forEach(b => b.classList.toggle('active', b.dataset.dir === dir));
+        dirLabelEl.textContent =
+          dir === 'rtl' ? 'Direction: RTL (Farsi)' :
+          dir === 'ltr' ? 'Direction: LTR' : 'Direction: BiDi Auto';
+      }
+
+      function applyTabToEditor() {
+        const tab = getActiveTab();
+        if (!tab) return;
+        editor.innerHTML = tab.html || '';
+        editor.style.fontFamily = tab.fontFamily || DEFAULT_FONT;
+        editor.style.fontSize = (tab.fontSize || 16) + 'px';
+        editor.style.color = tab.textColor || '';
+        fontFamilySel.value = tab.fontFamily || DEFAULT_FONT;
+        fontSizeSel.value = String(tab.fontSize || 16);
+        colorDot.style.background = tab.textColor || 'var(--text-primary)';
+        customColor.value = /^#[0-9a-f]{6}$/i.test(tab.textColor || '') ? tab.textColor : '#8ab4f8';
+        applyDirection(tab.direction || 'auto');
+        updateStats();
+      }
+
+      function renderTabs() {
+        tabsBar.innerHTML = '';
+        state.tabs.forEach(tab => {
+          const el = document.createElement('div');
+          el.className = 'note-tab' + (tab.id === state.activeTabId ? ' active' : '');
+          el.setAttribute('dir', 'auto');
+
+          const label = document.createElement('span');
+          label.textContent = tab.title;
+          el.appendChild(label);
+
+          if (state.tabs.length > 1) {
+            const closeBtn = document.createElement('span');
+            closeBtn.className = 'tab-close';
+            closeBtn.textContent = '×';
+            closeBtn.title = 'Delete tab';
+            closeBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const idx = state.tabs.findIndex(t => t.id === tab.id);
+              state.tabs.splice(idx, 1);
+              if (state.activeTabId === tab.id) {
+                state.activeTabId = state.tabs[Math.max(0, idx - 1)].id;
+              }
+              renderTabs();
+              applyTabToEditor();
+              scheduleSave();
+            });
+            el.appendChild(closeBtn);
+          }
+
+          el.addEventListener('click', () => {
+            if (state.activeTabId === tab.id) return;
+            const current = getActiveTab();
+            if (current) current.html = editor.innerHTML;
+            state.activeTabId = tab.id;
+            renderTabs();
+            applyTabToEditor();
+            scheduleSave();
+          });
+
+          el.addEventListener('dblclick', (e) => {
+            e.stopPropagation();
+            const renamed = prompt('Rename note tab:', tab.title);
+            if (renamed && renamed.trim()) {
+              tab.title = renamed.trim().slice(0, 32);
+              renderTabs();
+              scheduleSave();
+            }
+          });
+
+          tabsBar.appendChild(el);
+        });
+
+        const addBtn = document.createElement('button');
+        addBtn.className = 'add-tab-btn';
+        addBtn.type = 'button';
+        addBtn.title = 'New note tab';
+        addBtn.textContent = '+';
+        addBtn.addEventListener('click', () => {
+          const current = getActiveTab();
+          if (current) current.html = editor.innerHTML;
+          const id = 'tab-' + Date.now();
+          state.tabs.push({
+            id,
+            title: 'Note ' + (state.tabs.length + 1),
+            html: '',
+            fontFamily: current ? current.fontFamily : DEFAULT_FONT,
+            fontSize: current ? current.fontSize : 16,
+            textColor: current ? current.textColor : null,
+            direction: current ? current.direction : 'auto'
+          });
+          state.activeTabId = id;
+          renderTabs();
+          applyTabToEditor();
+          editor.focus();
+          scheduleSave();
+        });
+        tabsBar.appendChild(addBtn);
+      }
+
+      function renderLinksDock() {
+        dockCount.textContent = String(state.links.length);
+        linksDock.classList.toggle('collapsed', Boolean(state.dockCollapsed));
+        dockChevron.textContent = state.dockCollapsed ? '▸' : '▾';
+        dockList.innerHTML = '';
+
+        if (!state.links.length) {
+          const empty = document.createElement('div');
+          empty.className = 'dock-empty';
+          empty.textContent = 'No pinned HTTPS links yet. Click "HTTPS Link" to import one.';
+          dockList.appendChild(empty);
+          return;
+        }
+
+        state.links.forEach((item, index) => {
+          const chip = document.createElement('div');
+          chip.className = 'dock-chip';
+
+          const a = document.createElement('a');
+          a.href = item.url;
+          a.textContent = item.label || item.url;
+          a.title = item.url;
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            openHttpsUrl(item.url);
+          });
+
+          const domain = document.createElement('span');
+          domain.className = 'chip-domain';
+          try {
+            domain.textContent = new URL(item.url).hostname.replace(/^www\./, '');
+          } catch (_) {}
+
+          const removeBtn = document.createElement('button');
+          removeBtn.className = 'chip-remove';
+          removeBtn.type = 'button';
+          removeBtn.title = 'Remove link';
+          removeBtn.textContent = '×';
+          removeBtn.addEventListener('click', () => {
+            state.links.splice(index, 1);
+            renderLinksDock();
+            scheduleSave();
+          });
+
+          chip.appendChild(a);
+          chip.appendChild(domain);
+          chip.appendChild(removeBtn);
+          dockList.appendChild(chip);
+        });
+      }
+
+      function openHttpsUrl(url) {
+        if (!/^https:\/\//i.test(url)) return;
+        if (isJuce) {
+          window.__JUCE__.backend.emitEvent('openUrl', { url });
+        } else {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
+      }
+
+      function updateStats() {
+        const text = (editor.innerText || '').trim();
+        const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+        wordCountEl.textContent = words + (words === 1 ? ' word' : ' words');
+        charCountEl.textContent = text.length + ' chars';
+      }
+
+      function hasEditorSelection() {
+        const sel = window.getSelection();
+        return sel && sel.rangeCount > 0 && !sel.isCollapsed && editor.contains(sel.anchorNode);
+      }
+
+      function wrapSelectionWithStyle(styleProp, styleVal) {
+        const sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed || !editor.contains(sel.anchorNode)) {
+          return false;
+        }
+        const range = sel.getRangeAt(0);
+        const span = document.createElement('span');
+        span.style[styleProp] = styleVal;
+        try {
+          range.surroundContents(span);
+        } catch (_) {
+          const frag = range.extractContents();
+          span.appendChild(frag);
+          range.insertNode(span);
+        }
+        sel.removeAllRanges();
+        const newRange = document.createRange();
+        newRange.selectNodeContents(span);
+        sel.addRange(newRange);
+        return true;
+      }
+
+      SWATCHES.forEach(hex => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'swatch';
+        btn.style.background = hex;
+        btn.title = hex;
+        btn.addEventListener('mousedown', e => e.preventDefault());
+        btn.addEventListener('click', () => applyColor(hex));
+        swatchGrid.appendChild(btn);
+      });
+
+      function applyColor(hex) {
+        const tab = getActiveTab();
+        if (tab) tab.textColor = hex;
+        colorDot.style.background = hex || 'var(--text-primary)';
+        if (hex) customColor.value = hex;
+
+        if (hex && hasEditorSelection()) {
+          document.execCommand('styleWithCSS', false, true);
+          document.execCommand('foreColor', false, hex);
+        } else {
+          editor.style.color = hex || '';
+        }
+        colorPopover.classList.remove('open');
+        scheduleSave();
+      }
+
+      colorBtn.addEventListener('mousedown', e => e.preventDefault());
+      colorBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        colorPopover.classList.toggle('open');
+      });
+
+      resetColorBtn.addEventListener('mousedown', e => e.preventDefault());
+      resetColorBtn.addEventListener('click', () => applyColor(null));
+
+      customColor.addEventListener('input', (e) => applyColor(e.target.value));
+      document.addEventListener('click', (e) => {
+        if (!colorPopover.contains(e.target) && e.target !== colorBtn) {
+          colorPopover.classList.remove('open');
+        }
+      });
+
+      fontFamilySel.addEventListener('change', () => {
+        const family = fontFamilySel.value;
+        const tab = getActiveTab();
+        if (tab) tab.fontFamily = family;
+        if (!wrapSelectionWithStyle('fontFamily', family)) {
+          editor.style.fontFamily = family;
+        }
+        scheduleSave();
+      });
+
+      function applyFontSize(px) {
+        const clamped = Math.max(12, Math.min(48, Number(px) || 16));
+        const tab = getActiveTab();
+        if (tab) tab.fontSize = clamped;
+        const opts = Array.from(fontSizeSel.options).map(o => Number(o.value));
+        const nearest = opts.reduce((a, b) => Math.abs(b - clamped) < Math.abs(a - clamped) ? b : a, 16);
+        fontSizeSel.value = String(nearest);
+
+        if (!wrapSelectionWithStyle('fontSize', clamped + 'px')) {
+          editor.style.fontSize = clamped + 'px';
+        }
+        scheduleSave();
+      }
+
+      fontSizeSel.addEventListener('change', () => applyFontSize(fontSizeSel.value));
+      sizeDecBtn.addEventListener('mousedown', e => e.preventDefault());
+      sizeIncBtn.addEventListener('mousedown', e => e.preventDefault());
+      sizeDecBtn.addEventListener('click', () => {
+        const opts = Array.from(fontSizeSel.options).map(o => Number(o.value));
+        const idx = opts.indexOf(Number(fontSizeSel.value));
+        applyFontSize(opts[Math.max(0, idx - 1)]);
+      });
+      sizeIncBtn.addEventListener('click', () => {
+        const opts = Array.from(fontSizeSel.options).map(o => Number(o.value));
+        const idx = opts.indexOf(Number(fontSizeSel.value));
+        applyFontSize(opts[Math.min(opts.length - 1, idx + 1)]);
+      });
+
+      function bindExec(id, cmd, val) {
+        const btn = document.getElementById(id);
+        btn.addEventListener('mousedown', e => e.preventDefault());
+        btn.addEventListener('click', () => {
+          editor.focus();
+          document.execCommand('styleWithCSS', false, true);
+          document.execCommand(cmd, false, val ?? null);
+          scheduleSave();
+        });
+      }
+
+      bindExec('btnBold', 'bold');
+      bindExec('btnItalic', 'italic');
+      bindExec('btnUnderline', 'underline');
+      bindExec('btnList', 'insertUnorderedList');
+
+      const btnHighlight = document.getElementById('btnHighlight');
+      btnHighlight.addEventListener('mousedown', e => e.preventDefault());
+      btnHighlight.addEventListener('click', () => {
+        editor.focus();
+        document.execCommand('styleWithCSS', false, true);
+        const currentBg = document.queryCommandValue('hiliteColor');
+        const isHighlighted = currentBg && currentBg !== 'transparent' && currentBg !== 'rgba(0, 0, 0, 0)';
+        document.execCommand('hiliteColor', false, isHighlighted ? 'transparent' : 'rgba(197, 138, 249, 0.32)');
+        scheduleSave();
+      });
+
+      dirBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyDirection(btn.dataset.dir);
+          scheduleSave();
+        });
+      });
+
+      themeToggle.addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+        scheduleSave();
+      });
+
+      dockToggle.addEventListener('click', () => {
+        state.dockCollapsed = !state.dockCollapsed;
+        renderLinksDock();
+        scheduleSave();
+      });
+
+      function openLinkModal() {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && editor.contains(sel.anchorNode)) {
+          savedSelection = sel.getRangeAt(0).cloneRange();
+          linkLabelInput.value = sel.toString().trim();
+        } else {
+          savedSelection = null;
+          linkLabelInput.value = '';
+        }
+        linkUrlInput.value = '';
+        linkError.textContent = '';
+        linkModal.classList.add('open');
+        setTimeout(() => linkUrlInput.focus(), 30);
+      }
+
+      function closeLinkModal() {
+        linkModal.classList.remove('open');
+      }
+
+      function validateHttpsUrl(raw) {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) return { error: 'Please enter an HTTPS URL.' };
+        let parsed;
+        try {
+          parsed = new URL(trimmed);
+        } catch (_) {
+          return { error: 'Invalid URL format. Example: https://example.com' };
+        }
+        if (parsed.protocol !== 'https:') {
+          return { error: 'Only secure https:// links are allowed.' };
+        }
+        return { url: parsed.href };
+      }
+
+      function submitLink(insertInNote) {
+        const check = validateHttpsUrl(linkUrlInput.value);
+        if (check.error) {
+          linkError.textContent = check.error;
+          return;
+        }
+        const url = check.url;
+        const label = linkLabelInput.value.trim() || url.replace(/^https:\/\//i, '');
+
+        if (!state.links.some(l => l.url === url)) {
+          state.links.push({ url, label });
+          state.dockCollapsed = false;
+          renderLinksDock();
+        }
+
+        if (insertInNote) {
+          editor.focus();
+          const sel = window.getSelection();
+          if (savedSelection) {
+            sel.removeAllRanges();
+            sel.addRange(savedSelection);
+          }
+          const a = document.createElement('a');
+          a.className = 'psy-link';
+          a.href = url;
+          a.textContent = label;
+          a.setAttribute('contenteditable', 'false');
+          a.setAttribute('rel', 'noopener noreferrer');
+
+          if (sel && sel.rangeCount > 0 && editor.contains(sel.anchorNode)) {
+            const range = sel.getRangeAt(0);
+            range.deleteContents();
+            range.insertNode(a);
+            const space = document.createTextNode('\u00A0');
+            a.after(space);
+            range.setStartAfter(space);
+            range.collapse(true);
+            sel.removeAllRanges();
+            sel.addRange(range);
+          } else {
+            editor.appendChild(a);
+            editor.appendChild(document.createTextNode(' '));
+          }
+        }
+
+        closeLinkModal();
+        updateStats();
+        scheduleSave();
+      }
+
+      document.getElementById('btnLink').addEventListener('click', openLinkModal);
+      document.getElementById('linkCancel').addEventListener('click', closeLinkModal);
+      document.getElementById('linkPinOnly').addEventListener('click', () => submitLink(false));
+      document.getElementById('linkInsertAndPin').addEventListener('click', () => submitLink(true));
+      linkModal.addEventListener('click', (e) => {
+        if (e.target === linkModal) closeLinkModal();
+      });
+      linkUrlInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') submitLink(true);
+        if (e.key === 'Escape') closeLinkModal();
+      });
+      linkLabelInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') submitLink(true);
+        if (e.key === 'Escape') closeLinkModal();
+      });
+
+      editor.addEventListener('click', (e) => {
+        const a = e.target.closest('a.psy-link, a[href]');
+        if (a && a.href) {
+          e.preventDefault();
+          openHttpsUrl(a.href);
+        }
+      });
+
+      editor.addEventListener('input', () => {
+        updateStats();
+        scheduleSave();
+      });
+
+      editor.addEventListener('blur', saveNow);
+      window.addEventListener('beforeunload', saveNow);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') saveNow();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const mod = e.ctrlKey || e.metaKey;
+        if (mod && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openLinkModal();
+        }
+      });
+
+      function hydrate(incoming) {
+        if (!incoming || typeof incoming !== 'object') return;
+        const base = defaultState();
+        state = {
+          theme: incoming.theme === 'light' ? 'light' : 'dark',
+          dockCollapsed: Boolean(incoming.dockCollapsed),
+          activeTabId: incoming.activeTabId || (incoming.tabs && incoming.tabs[0] && incoming.tabs[0].id) || base.activeTabId,
+          tabs: Array.isArray(incoming.tabs) && incoming.tabs.length ? incoming.tabs : base.tabs,
+          links: Array.isArray(incoming.links) ? incoming.links : []
+        };
+        applyTheme(state.theme);
+        renderTabs();
+        applyTabToEditor();
+        renderLinksDock();
+        setSyncStatus(false);
+      }
+
+      if (isJuce) {
+        window.__JUCE__.backend.addEventListener('loadState', (incoming) => {
+          hydrate(incoming);
+        });
+        applyTheme(state.theme);
+        renderTabs();
+        applyTabToEditor();
+        renderLinksDock();
+        setSyncStatus(false);
+        window.__JUCE__.backend.emitEvent('requestState', {});
+      } else {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) hydrate(JSON.parse(saved));
+          else hydrate(defaultState());
+        } catch (_) {
+          hydrate(defaultState());
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
