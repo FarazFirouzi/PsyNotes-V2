@@ -29,8 +29,15 @@ public:
 
     void newWindowAttemptingToLoad (const juce::String& newURL) override
     {
-        if (newURL.isNotEmpty())
-            goToURL (newURL);
+        if (newURL.startsWithIgnoreCase ("http://") || newURL.startsWithIgnoreCase ("https://"))
+        {
+            juce::Component::SafePointer<PsyBrowserWebView> safeThis (this);
+            juce::MessageManager::callAsync ([safeThis, newURL]
+            {
+                if (safeThis != nullptr)
+                    safeThis->goToURL (newURL);
+            });
+        }
     }
 
 private:
@@ -80,6 +87,7 @@ public:
     std::function<void (const juce::String&)> onNavigate;
 
     void setUrlText (const juce::String& url);
+    juce::String getUrlText() const;
     void setDarkTheme (bool dark);
 
     void paint (juce::Graphics& g) override;
