@@ -13,6 +13,17 @@ std::vector<std::byte> toByteVector (const char* data, int size)
     const auto* start = reinterpret_cast<const std::byte*> (data);
     return { start, start + static_cast<std::ptrdiff_t> (size) };
 }
+
+#if JUCE_WINDOWS
+juce::File getSharedWebView2Folder()
+{
+    auto dir = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
+                   .getChildFile ("PsyNotes")
+                   .getChildFile ("WebView2");
+    dir.createDirectory();
+    return dir;
+}
+#endif
 } // namespace
 
 // =============================================================================
@@ -146,6 +157,11 @@ void BrowserBar::setUrlText (const juce::String& url)
         urlInput.setText (url, juce::dontSendNotification);
 }
 
+juce::String BrowserBar::getUrlText() const
+{
+    return urlInput.getText();
+}
+
 void BrowserBar::setDarkTheme (bool dark)
 {
     isDark = dark;
@@ -221,8 +237,15 @@ PsyNotesAudioProcessorEditor::PsyNotesAudioProcessorEditor (PsyNotesAudioProcess
 
     browserBar.onBack    = [this] { browserWebView.goBack(); };
     browserBar.onForward = [this] { browserWebView.goForward(); };
-    browserBar.onReload  = [this] { browserWebView.refresh(); };
-    browserBar.onHome    = [this] { navigateBrowserTo ("https://www.google.com"); };
+    browserBar.onReload  = [this]
+    {
+        const auto current = browserBar.getUrlText().trim();
+        if (current.isNotEmpty())
+            navigateBrowserTo (current);
+        else
+            browserWebView.refresh();
+    };
+    browserBar.onHome     = [this] { navigateBrowserTo ("https://www.google.com"); };
     browserBar.onNavigate = [this] (const juce::String& text) { navigateBrowserTo (text); };
 
     browserWebView.onUrlChanged = [safeThis = juce::Component::SafePointer<PsyNotesAudioProcessorEditor> (this)] (const juce::String& url)
@@ -234,7 +257,6 @@ PsyNotesAudioProcessorEditor::PsyNotesAudioProcessorEditor (PsyNotesAudioProcess
         }
     };
 
-    // Explicit resize handle + shared constrainer in our uncovered bottom strip so WebView2 never blocks resizing in FL Studio
     boundsConstrainer.setSizeLimits (540, 460, 1800, 1200);
     setConstrainer (&boundsConstrainer);
     setResizable (true, false);
@@ -302,16 +324,11 @@ juce::WebBrowserComponent::Options PsyNotesAudioProcessorEditor::createNoteWebOp
         });
 
 #if JUCE_WINDOWS
-    auto userDataDir = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-                           .getChildFile ("PsyNotes")
-                           .getChildFile ("WebView2_Notes");
-    userDataDir.createDirectory();
-
     options = options
         .withBackend (juce::WebBrowserComponent::Options::Backend::webview2)
         .withWinWebView2Options (
             juce::WebBrowserComponent::Options::WinWebView2{}
-                .withUserDataFolder (userDataDir)
+                .withUserDataFolder (getSharedWebView2Folder())
                 .withBackgroundColour (juce::Colour (0xff131314)));
 #endif
 
@@ -324,16 +341,11 @@ juce::WebBrowserComponent::Options PsyNotesAudioProcessorEditor::createBrowserWe
         .withKeepPageLoadedWhenBrowserIsHidden();
 
 #if JUCE_WINDOWS
-    auto userDataDir = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-                           .getChildFile ("PsyNotes")
-                           .getChildFile ("WebView2_Browser");
-    userDataDir.createDirectory();
-
     options = options
         .withBackend (juce::WebBrowserComponent::Options::Backend::webview2)
         .withWinWebView2Options (
             juce::WebBrowserComponent::Options::WinWebView2{}
-                .withUserDataFolder (userDataDir)
+                .withUserDataFolder (getSharedWebView2Folder())
                 .withBackgroundColour (juce::Colour (0xff131314)));
 #endif
 
@@ -506,7 +518,7 @@ void PsyNotesAudioProcessorEditor::resized()
         {
             const int leftWidth = bounds.getWidth() / 2;
             noteWebView.setBounds (bounds.removeFromLeft (leftWidth));
-            bounds.removeFromLeft (1); // subtle divider
+            bounds.removeFromLeft (1);
             browserBar.setBounds (bounds.removeFromTop (kBrowserBarHeight));
             browserWebView.setBounds (bounds);
             break;
