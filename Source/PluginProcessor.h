@@ -39,11 +39,19 @@ public:
     void setNoteStateJson (const juce::String& json);
     juce::String getNoteStateJson() const;
 
+    void setBrowserUrl (const juce::String& url);
+    juce::String getBrowserUrl() const;
+
+    void setViewMode (const juce::String& mode);
+    juce::String getViewMode() const;
+
     void setOnStateLoadedCallback (std::function<void()> callback);
 
 private:
     mutable juce::CriticalSection stateLock;
     juce::String noteStateJson;
+    juce::String browserUrl { "https://www.google.com" };
+    juce::String viewMode { "notes" };
 
     juce::CriticalSection callbackLock;
     std::function<void()> onStateLoaded;

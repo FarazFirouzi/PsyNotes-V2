@@ -18,12 +18,13 @@
       --text-primary: #e3e3e3;
       --text-secondary: #a8abb0;
       --text-muted: #74777d;
-      --accent-blue: #8ab4f8;
-      --accent-violet: #c58af9;
-      --accent-gradient: linear-gradient(135deg, #4f8cff 0%, #9b72cb 55%, #d96570 100%);
-      --pill-bg: rgba(138, 180, 248, 0.14);
-      --pill-border: rgba(138, 180, 248, 0.34);
-      --highlight-bg: rgba(197, 138, 249, 0.28);
+      --accent-red: #f87171;
+      --accent-red-strong: #ef4444;
+      --accent-gradient: linear-gradient(135deg, #ff5e62 0%, #e11d48 52%, #991b1b 100%);
+      --brand-text-gradient: linear-gradient(135deg, #ff758c 0%, #ef4444 52%, #b91c1c 100%);
+      --pill-bg: rgba(239, 68, 68, 0.15);
+      --pill-border: rgba(248, 113, 113, 0.38);
+      --highlight-bg: rgba(239, 68, 68, 0.28);
       --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.55);
       --radius-pill: 999px;
       --radius-card: 16px;
@@ -39,11 +40,13 @@
       --text-primary: #1f1f1f;
       --text-secondary: #5f6368;
       --text-muted: #80868b;
-      --accent-blue: #1a73e8;
-      --accent-violet: #7c3aed;
-      --pill-bg: rgba(26, 115, 232, 0.1);
-      --pill-border: rgba(26, 115, 232, 0.28);
-      --highlight-bg: rgba(155, 114, 203, 0.24);
+      --accent-red: #dc2626;
+      --accent-red-strong: #b91c1c;
+      --accent-gradient: linear-gradient(135deg, #ff4b5c 0%, #dc2626 55%, #991b1b 100%);
+      --brand-text-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #7f1d1d 100%);
+      --pill-bg: rgba(220, 38, 38, 0.1);
+      --pill-border: rgba(220, 38, 38, 0.3);
+      --highlight-bg: rgba(239, 68, 68, 0.2);
       --shadow-popover: 0 10px 28px rgba(15, 23, 42, 0.16);
     }
 
@@ -71,12 +74,26 @@
       background: var(--bg-base);
     }
 
+    /* When native C++ puts plugin in full Web mode, keep only the sleek top header visible */
+    body.mode-web .tabs-bar,
+    body.mode-web .toolbar,
+    body.mode-web .editor-shell,
+    body.mode-web .footer {
+      display: none !important;
+    }
+
+    body.mode-web .topbar {
+      height: 100vh;
+    }
+
+    /* Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 16px;
+      gap: 10px;
+      height: 52px;
+      padding: 0 14px;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
       flex-shrink: 0;
@@ -85,53 +102,94 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       user-select: none;
+      flex-shrink: 0;
     }
 
     .brand-icon {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 9px;
       background: var(--accent-gradient);
       display: grid;
       place-items: center;
-      box-shadow: 0 2px 12px rgba(155, 114, 203, 0.35);
+      box-shadow: 0 2px 12px rgba(225, 29, 72, 0.42);
       flex-shrink: 0;
     }
 
     .brand-icon svg {
-      width: 16px;
-      height: 16px;
-      fill: #ffffff;
+      width: 17px;
+      height: 17px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .brand-name {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      background: var(--accent-gradient);
+      background: var(--brand-text-gradient);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .brand-badge {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 2px 8px;
+    .mode-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
       border-radius: var(--radius-pill);
       background: var(--bg-elevated);
-      color: var(--text-secondary);
       border: 1px solid var(--border-subtle);
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 26px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .mode-btn.active {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      box-shadow: 0 1px 8px rgba(225, 29, 72, 0.35);
+    }
+
+    .mode-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .status-pill {
@@ -160,14 +218,18 @@
       box-shadow: 0 0 8px rgba(251, 191, 36, 0.65);
     }
 
+    @media (max-width: 520px) {
+      .status-pill { display: none; }
+    }
+
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      height: 30px;
-      min-width: 30px;
-      padding: 0 9px;
+      height: 28px;
+      min-width: 28px;
+      padding: 0 8px;
       border-radius: var(--radius-pill);
       border: 1px solid transparent;
       background: transparent;
@@ -186,7 +248,7 @@
 
     .icon-btn.active {
       background: var(--pill-bg);
-      color: var(--accent-blue);
+      color: var(--accent-red);
       border-color: var(--pill-border);
     }
 
@@ -200,11 +262,12 @@
       stroke-linejoin: round;
     }
 
+    /* Tabs Bar */
     .tabs-bar {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 16px;
+      padding: 7px 14px;
       background: var(--bg-base);
       border-bottom: 1px solid var(--border-subtle);
       overflow-x: auto;
@@ -239,7 +302,7 @@
     .note-tab.active {
       background: var(--pill-bg);
       border-color: var(--pill-border);
-      color: var(--accent-blue);
+      color: var(--accent-red);
       font-weight: 600;
     }
 
@@ -282,12 +345,13 @@
       border-style: solid;
     }
 
+    /* Formatting Toolbar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
       flex-shrink: 0;
@@ -296,41 +360,102 @@
     .toolbar-group {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       padding: 2px;
       border-radius: var(--radius-pill);
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
     }
 
-    .select-pill {
+    /* Custom Popover Dropdowns (never steal editor selection!) */
+    .dropdown-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .pill-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       height: 28px;
-      padding: 0 10px;
+      padding: 0 11px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-subtle);
       background: var(--bg-elevated);
       color: var(--text-primary);
       font-size: 12px;
+      font-weight: 500;
       font-family: inherit;
-      outline: none;
       cursor: pointer;
-      transition: border-color 0.15s ease;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .select-pill:hover, .select-pill:focus {
-      border-color: var(--accent-blue);
+    .pill-trigger:hover {
+      border-color: var(--pill-border);
+      background: var(--bg-hover);
     }
 
-    .select-pill option {
+    .pill-chevron {
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .menu-popover {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      z-index: 60;
+      min-width: 190px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 6px;
+      border-radius: 14px;
       background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-popover);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .menu-popover.open {
+      display: flex;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
       color: var(--text-primary);
+      font-size: 12px;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .menu-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .menu-item.active {
+      background: var(--pill-bg);
+      color: var(--accent-red);
+      font-weight: 600;
     }
 
     .size-control {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
-      padding: 2px 4px;
+      gap: 1px;
+      padding: 2px 3px;
       border-radius: var(--radius-pill);
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
@@ -340,56 +465,46 @@
       height: 24px;
       min-width: 24px;
       padding: 0;
+      font-size: 14px;
+      font-weight: 600;
     }
 
-    .size-select {
+    .size-value-btn {
       height: 24px;
+      min-width: 48px;
+      padding: 0 6px;
       border: none;
+      border-radius: var(--radius-pill);
       background: transparent;
       color: var(--text-primary);
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       font-family: inherit;
-      outline: none;
       cursor: pointer;
-      padding: 0 2px;
+      transition: background 0.12s ease;
     }
 
-    .size-select option {
-      background: var(--bg-surface);
-      color: var(--text-primary);
+    .size-value-btn:hover {
+      background: var(--bg-hover);
     }
 
-    .color-wrap {
-      position: relative;
+    .size-popover {
+      min-width: 100px;
     }
 
     .color-indicator {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       border: 1.5px solid var(--border-strong);
       background: var(--text-primary);
+      flex-shrink: 0;
     }
 
     .color-popover {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      z-index: 40;
       width: 214px;
       padding: 12px;
-      border-radius: var(--radius-card);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-popover);
-      display: none;
-      flex-direction: column;
       gap: 10px;
-    }
-
-    .color-popover.open {
-      display: flex;
     }
 
     .swatch-grid {
@@ -433,7 +548,7 @@
 
     .reset-color-btn {
       font-size: 11px;
-      color: var(--accent-blue);
+      color: var(--accent-red);
       background: transparent;
       border: none;
       cursor: pointer;
@@ -467,23 +582,11 @@
       color: #ffffff;
     }
 
-    .link-import-btn {
-      background: var(--pill-bg);
-      color: var(--accent-blue);
-      border: 1px solid var(--pill-border);
-      padding: 0 12px;
-      height: 28px;
-    }
-
-    .link-import-btn:hover {
-      background: rgba(138, 180, 248, 0.24);
-      color: var(--accent-blue);
-    }
-
+    /* Main Editor Area */
     .editor-shell {
       flex: 1;
       min-height: 0;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -509,13 +612,14 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 20px 24px;
+      padding: 20px 22px;
       outline: none;
       font-family: 'Vazirmatn', 'Inter', 'Noto Sans Arabic', 'Tahoma', sans-serif;
       font-size: 16px;
       line-height: 1.85;
       color: var(--text-primary);
       word-break: break-word;
+      white-space: pre-wrap;
     }
 
     .editor:empty::before {
@@ -526,7 +630,7 @@
     }
 
     .editor p, .editor div, .editor li {
-      margin-bottom: 0.45em;
+      margin-bottom: 0.35em;
       unicode-bidi: plaintext;
     }
 
@@ -535,158 +639,29 @@
       margin: 6px 0;
     }
 
-    .editor a.psy-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 1px 10px;
-      margin: 0 2px;
-      border-radius: var(--radius-pill);
-      background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
-      color: var(--accent-blue);
-      text-decoration: none;
-      font-size: 0.92em;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .editor a.psy-link:hover {
-      background: rgba(138, 180, 248, 0.26);
-    }
-
     .editor::-webkit-scrollbar,
-    .dock-list::-webkit-scrollbar {
+    .menu-popover::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
 
     .editor::-webkit-scrollbar-track,
-    .dock-list::-webkit-scrollbar-track {
+    .menu-popover::-webkit-scrollbar-track {
       background: transparent;
     }
 
     .editor::-webkit-scrollbar-thumb,
-    .dock-list::-webkit-scrollbar-thumb {
+    .menu-popover::-webkit-scrollbar-thumb {
       background: var(--bg-hover);
       border-radius: 99px;
     }
 
-    .links-dock {
-      flex-shrink: 0;
-      margin: 0 16px 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .dock-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 7px 14px;
-      cursor: pointer;
-      user-select: none;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .dock-header:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-
-    .dock-title-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .dock-count {
-      font-size: 11px;
-      padding: 1px 7px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-elevated);
-      color: var(--accent-blue);
-    }
-
-    .dock-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 4px 14px 12px;
-      max-height: 98px;
-      overflow-y: auto;
-    }
-
-    .links-dock.collapsed .dock-list {
-      display: none;
-    }
-
-    .dock-empty {
-      font-size: 12px;
-      color: var(--text-muted);
-      padding: 2px 0;
-    }
-
-    .dock-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      max-width: 100%;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      font-size: 12px;
-      transition: border-color 0.15s ease;
-    }
-
-    .dock-chip:hover {
-      border-color: var(--pill-border);
-    }
-
-    .dock-chip a {
-      color: var(--accent-blue);
-      text-decoration: none;
-      font-weight: 500;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 240px;
-    }
-
-    .dock-chip a:hover {
-      text-decoration: underline;
-    }
-
-    .chip-domain {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    .chip-remove {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 14px;
-      line-height: 1;
-      padding: 0 2px;
-    }
-
-    .chip-remove:hover {
-      color: #f87171;
-    }
-
+    /* Footer */
     .footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 16px;
+      padding: 6px 14px;
       background: var(--bg-surface);
       border-top: 1px solid var(--border-subtle);
       font-size: 11px;
@@ -698,126 +673,42 @@
     .footer-group {
       display: flex;
       align-items: center;
-      gap: 14px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 420px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: var(--shadow-popover);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .modal h3 {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 12px;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    .field input {
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-base);
-      color: var(--text-primary);
-      font-size: 13px;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .field input:focus {
-      border-color: var(--accent-blue);
-    }
-
-    .modal-error {
-      font-size: 12px;
-      color: #f87171;
-      min-height: 16px;
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    .btn {
-      height: 34px;
-      padding: 0 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn:hover {
-      background: var(--bg-hover);
-    }
-
-    .btn-primary {
-      border: none;
-      background: var(--accent-gradient);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.92;
+      gap: 12px;
     }
   </style>
 </head>
 <body>
   <div class="app">
+    <!-- Top Bar -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
+          <!-- Modern Notepad Icon -->
           <svg viewBox="0 0 24 24">
-            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+            <path d="M8 2v3M12 2v3M16 2v3"></path>
+            <rect x="4" y="4" width="16" height="18" rx="2.5"></rect>
+            <line x1="8" y1="10" x2="16" y2="10"></line>
+            <line x1="8" y1="14" x2="16" y2="14"></line>
+            <line x1="8" y1="18" x2="13" y2="18"></line>
           </svg>
         </div>
         <span class="brand-name">PsyNotes</span>
-        <span class="brand-badge">VST3</span>
+      </div>
+
+      <!-- Mode Switcher: Notes / Split / Web -->
+      <div class="mode-switcher" role="group" aria-label="View mode">
+        <button class="mode-btn active" data-mode="notes" type="button" title="Notepad only">
+          <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="16" y2="13"></line></svg>
+          <span>Notes</span>
+        </button>
+        <button class="mode-btn" data-mode="split" type="button" title="Notepad + Web Browser side by side">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+          <span>Split</span>
+        </button>
+        <button class="mode-btn" data-mode="web" type="button" title="Web Browser full view">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><line x1="3" y1="12" x2="21" y2="12"></line><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+          <span>Web</span>
+        </button>
       </div>
 
       <div class="topbar-right">
@@ -826,7 +717,7 @@
           <span id="syncText">Ready</span>
         </div>
         <button class="icon-btn" id="themeToggle" title="Toggle Dark / Light theme" aria-label="Toggle theme">
-          <svg id="themeIcon" viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
@@ -834,49 +725,46 @@
       </div>
     </header>
 
+    <!-- Multi-Note Tabs -->
     <nav class="tabs-bar" id="tabsBar" aria-label="Note tabs"></nav>
 
+    <!-- Formatting Toolbar -->
     <section class="toolbar" aria-label="Formatting controls">
-      <select class="select-pill" id="fontFamily" title="Font family">
-        <option value="'Vazirmatn', 'Inter', 'Noto Sans Arabic', 'Tahoma', sans-serif">Vazirmatn (Farsi + Sans)</option>
-        <option value="'Inter', 'Vazirmatn', 'Segoe UI', sans-serif">Inter (Modern Sans)</option>
-        <option value="'Noto Sans Arabic', 'Vazirmatn', 'Tahoma', sans-serif">Noto Sans Arabic</option>
-        <option value="Georgia, 'Vazirmatn', serif">Georgia (Serif)</option>
-        <option value="'JetBrains Mono', 'Vazirmatn', monospace">JetBrains Mono</option>
-        <option value="system-ui, 'Tahoma', 'Geeza Pro', sans-serif">System Default</option>
-      </select>
-
-      <div class="size-control" title="Font size">
-        <button class="icon-btn" id="sizeDec" type="button" aria-label="Decrease font size">−</button>
-        <select class="size-select" id="fontSize">
-          <option value="12">12px</option>
-          <option value="14">14px</option>
-          <option value="16" selected>16px</option>
-          <option value="18">18px</option>
-          <option value="20">20px</option>
-          <option value="24">24px</option>
-          <option value="28">28px</option>
-          <option value="32">32px</option>
-          <option value="40">40px</option>
-          <option value="48">48px</option>
-        </select>
-        <button class="icon-btn" id="sizeInc" type="button" aria-label="Increase font size">+</button>
+      <!-- Font Family Dropdown (preserves selection) -->
+      <div class="dropdown-wrap">
+        <button class="pill-trigger" id="fontBtn" type="button" title="Font family">
+          <span id="fontBtnLabel">Vazirmatn</span>
+          <span class="pill-chevron">▾</span>
+        </button>
+        <div class="menu-popover" id="fontMenu"></div>
       </div>
 
-      <div class="color-wrap">
-        <button class="icon-btn" id="colorBtn" type="button" title="Text color">
+      <!-- Font Size Stepper + Dropdown (preserves selection) -->
+      <div class="dropdown-wrap">
+        <div class="size-control" title="Font size">
+          <button class="icon-btn" id="sizeDec" type="button" aria-label="Decrease font size">−</button>
+          <button class="size-value-btn" id="sizeBtn" type="button" title="Choose font size">16px</button>
+          <button class="icon-btn" id="sizeInc" type="button" aria-label="Increase font size">+</button>
+        </div>
+        <div class="menu-popover size-popover" id="sizeMenu"></div>
+      </div>
+
+      <!-- Text Color Picker -->
+      <div class="dropdown-wrap">
+        <button class="pill-trigger" id="colorBtn" type="button" title="Text color">
           <span class="color-indicator" id="colorDot"></span>
           <span>Color</span>
         </button>
-        <div class="color-popover" id="colorPopover">
+        <div class="menu-popover color-popover" id="colorPopover">
           <div class="swatch-grid" id="swatchGrid"></div>
           <div class="custom-color-row">
             <button type="button" class="reset-color-btn" id="resetColorBtn">Theme default</button>
-            <input type="color" id="customColor" value="#8ab4f8" title="Custom text color" />
+            <input type="color" id="customColor" value="#ef4444" title="Custom text color" />
           </div>
         </div>
       </div>
 
+      <!-- Rich Formatting -->
       <div class="toolbar-group">
         <button class="icon-btn" id="btnBold" type="button" title="Bold (Ctrl+B)"><b>B</b></button>
         <button class="icon-btn" id="btnItalic" type="button" title="Italic (Ctrl+I)"><i>I</i></button>
@@ -889,18 +777,15 @@
         </button>
       </div>
 
+      <!-- RTL / BiDi Direction -->
       <div class="toolbar-group" role="group" aria-label="Text direction">
         <button class="dir-btn active" data-dir="auto" type="button" title="Automatic BiDi (English + Farsi)">Auto</button>
         <button class="dir-btn" data-dir="ltr" type="button" title="Left-to-Right">LTR</button>
         <button class="dir-btn" data-dir="rtl" type="button" title="Right-to-Left (Farsi / Persian)">RTL</button>
       </div>
-
-      <button class="icon-btn link-import-btn" id="btnLink" type="button" title="Import HTTPS Link (Ctrl+K)">
-        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span>HTTPS Link</span>
-      </button>
     </section>
 
+    <!-- Main Editor -->
     <main class="editor-shell">
       <div class="editor-card">
         <div
@@ -909,22 +794,12 @@
           contenteditable="true"
           spellcheck="true"
           dir="auto"
-          data-placeholder="Write mix notes, arrangement ideas, or یادداشت و ترانه‌های خود را اینجا بنویسید..."
+          data-placeholder="Write Here..."
         ></div>
       </div>
     </main>
 
-    <aside class="links-dock" id="linksDock">
-      <div class="dock-header" id="dockToggle">
-        <div class="dock-title-wrap">
-          <span>Imported HTTPS Links</span>
-          <span class="dock-count" id="dockCount">0</span>
-        </div>
-        <span id="dockChevron">▾</span>
-      </div>
-      <div class="dock-list" id="dockList"></div>
-    </aside>
-
+    <!-- Footer -->
     <footer class="footer">
       <div class="footer-group">
         <span id="wordCount">0 words</span>
@@ -932,46 +807,36 @@
       </div>
       <div class="footer-group">
         <span id="dirLabel">Direction: BiDi Auto</span>
-        <span>Double-click a tab to rename</span>
+        <span>Plain-text paste enabled</span>
       </div>
     </footer>
   </div>
 
-  <div class="modal-backdrop" id="linkModal" role="dialog" aria-modal="true" aria-labelledby="linkModalTitle">
-    <div class="modal">
-      <h3 id="linkModalTitle">Import HTTPS Link</h3>
-      <div class="field">
-        <label for="linkUrlInput">HTTPS URL (required)</label>
-        <input type="url" id="linkUrlInput" placeholder="https://example.com/reference-track" autocomplete="off" />
-      </div>
-      <div class="field">
-        <label for="linkLabelInput">Display Label (optional — supports Farsi & English)</label>
-        <input type="text" id="linkLabelInput" placeholder="Reference mix / لینک نمونه" autocomplete="off" />
-      </div>
-      <div class="modal-error" id="linkError"></div>
-      <div class="modal-actions">
-        <button class="btn" id="linkCancel" type="button">Cancel</button>
-        <button class="btn" id="linkPinOnly" type="button">Pin to Dock</button>
-        <button class="btn btn-primary" id="linkInsertAndPin" type="button">Insert in Note</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
-      const STORAGE_KEY = 'psynotes_vst_state_v2';
+      const STORAGE_KEY = 'psynotes_vst_state_v3';
       const isJuce = Boolean(window.__JUCE__ && window.__JUCE__.backend);
 
-      const SWATCHES = [
-        '#e3e3e3', '#a8abb0', '#1f1f1f', '#8ab4f8', '#60a5fa',
-        '#c58af9', '#a78bfa', '#f472b6', '#fbbf24', '#34d399'
+      const FONTS = [
+        { label: 'Vazirmatn (Farsi)', short: 'Vazirmatn', value: "'Vazirmatn', 'Inter', 'Noto Sans Arabic', 'Tahoma', sans-serif" },
+        { label: 'Inter (Modern Sans)', short: 'Inter', value: "'Inter', 'Vazirmatn', 'Segoe UI', sans-serif" },
+        { label: 'Noto Sans Arabic', short: 'Noto Arabic', value: "'Noto Sans Arabic', 'Vazirmatn', 'Tahoma', sans-serif" },
+        { label: 'Georgia (Serif)', short: 'Georgia', value: "Georgia, 'Vazirmatn', serif" },
+        { label: 'JetBrains Mono', short: 'Mono', value: "'JetBrains Mono', 'Vazirmatn', monospace" },
+        { label: 'System Default', short: 'System', value: "system-ui, 'Tahoma', 'Geeza Pro', sans-serif" }
       ];
 
-      const DEFAULT_FONT = "'Vazirmatn', 'Inter', 'Noto Sans Arabic', 'Tahoma', sans-serif";
+      const FONT_SIZES = [10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 42, 48, 56, 64];
+
+      const SWATCHES = [
+        '#e3e3e3', '#a8abb0', '#1f1f1f', '#ef4444', '#fb7185',
+        '#f97316', '#fbbf24', '#34d399', '#60a5fa', '#c084fc'
+      ];
+
+      const DEFAULT_FONT = FONTS[0].value;
 
       const defaultState = () => ({
         theme: 'dark',
-        dockCollapsed: false,
         activeTabId: 'tab-1',
         tabs: [
           {
@@ -992,20 +857,24 @@
             textColor: null,
             direction: 'rtl'
           }
-        ],
-        links: []
+        ]
       });
 
       let state = defaultState();
+      let currentMode = 'notes';
       let saveTimer = null;
-      let savedSelection = null;
+      let savedRange = null;
 
+      // DOM refs
       const editor = document.getElementById('editor');
       const tabsBar = document.getElementById('tabsBar');
-      const fontFamilySel = document.getElementById('fontFamily');
-      const fontSizeSel = document.getElementById('fontSize');
+      const fontBtn = document.getElementById('fontBtn');
+      const fontBtnLabel = document.getElementById('fontBtnLabel');
+      const fontMenu = document.getElementById('fontMenu');
       const sizeDecBtn = document.getElementById('sizeDec');
       const sizeIncBtn = document.getElementById('sizeInc');
+      const sizeBtn = document.getElementById('sizeBtn');
+      const sizeMenu = document.getElementById('sizeMenu');
       const colorBtn = document.getElementById('colorBtn');
       const colorDot = document.getElementById('colorDot');
       const colorPopover = document.getElementById('colorPopover');
@@ -1015,23 +884,20 @@
       const themeToggle = document.getElementById('themeToggle');
       const syncDot = document.getElementById('syncDot');
       const syncText = document.getElementById('syncText');
-      const linksDock = document.getElementById('linksDock');
-      const dockToggle = document.getElementById('dockToggle');
-      const dockList = document.getElementById('dockList');
-      const dockCount = document.getElementById('dockCount');
-      const dockChevron = document.getElementById('dockChevron');
       const wordCountEl = document.getElementById('wordCount');
       const charCountEl = document.getElementById('charCount');
       const dirLabelEl = document.getElementById('dirLabel');
       const dirBtns = Array.from(document.querySelectorAll('.dir-btn'));
-
-      const linkModal = document.getElementById('linkModal');
-      const linkUrlInput = document.getElementById('linkUrlInput');
-      const linkLabelInput = document.getElementById('linkLabelInput');
-      const linkError = document.getElementById('linkError');
+      const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
 
       function getActiveTab() {
         return state.tabs.find(t => t.id === state.activeTabId) || state.tabs[0];
+      }
+
+      function closeAllPopovers(except) {
+        [fontMenu, sizeMenu, colorPopover].forEach(p => {
+          if (p !== except) p.classList.remove('open');
+        });
       }
 
       function setSyncStatus(saving) {
@@ -1040,7 +906,7 @@
           syncText.textContent = 'Saving…';
         } else {
           syncDot.classList.remove('saving');
-          syncText.textContent = isJuce ? 'Synced with DAW' : 'Saved locally';
+          syncText.textContent = isJuce ? 'Synced' : 'Saved';
         }
       }
 
@@ -1067,9 +933,165 @@
         saveTimer = setTimeout(saveNow, 250);
       }
 
-      function applyTheme(theme) {
+      function applyTheme(theme, notifyBackend) {
         state.theme = theme === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', state.theme);
+        if (notifyBackend && isJuce) {
+          try {
+            window.__JUCE__.backend.emitEvent('setTheme', { theme: state.theme });
+          } catch (_) {}
+        }
+      }
+
+      function setViewModeUI(mode, notifyBackend) {
+        if (mode !== 'notes' && mode !== 'split' && mode !== 'web') mode = 'notes';
+        currentMode = mode;
+        document.body.classList.toggle('mode-web', mode === 'web');
+        modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+        if (notifyBackend && isJuce) {
+          try {
+            window.__JUCE__.backend.emitEvent('setViewMode', { mode });
+          } catch (_) {}
+        }
+      }
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          saveNow();
+          setViewModeUI(btn.dataset.mode, true);
+        });
+      });
+
+      // Selection tracking so toolbar clicks NEVER lose selection
+      function captureSelection() {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && editor.contains(sel.anchorNode) && editor.contains(sel.focusNode)) {
+          savedRange = sel.getRangeAt(0).cloneRange();
+        }
+      }
+
+      function restoreSelection() {
+        if (!savedRange) return null;
+        if (!editor.contains(savedRange.startContainer) || !editor.contains(savedRange.endContainer)) {
+          savedRange = null;
+          return null;
+        }
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(savedRange);
+        return sel;
+      }
+
+      document.addEventListener('selectionchange', () => {
+        captureSelection();
+        updateToolbarFromCursor();
+      });
+
+      editor.addEventListener('mouseup', captureSelection);
+      editor.addEventListener('keyup', captureSelection);
+
+      function getActiveSelectionRange() {
+        let sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0 || !editor.contains(sel.anchorNode)) {
+          sel = restoreSelection();
+        }
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+        const range = sel.getRangeAt(0);
+        if (!editor.contains(range.commonAncestorContainer)) return null;
+        return range;
+      }
+
+      // Bulletproof multi-line inline style application (handles fontSize, fontFamily, color)
+      function applyInlineStyleToRange(range, cssProp, cssValue) {
+        if (!range || range.collapsed) return false;
+
+        // Collect all non-empty text nodes intersecting the range
+        const root = range.commonAncestorContainer.nodeType === Node.TEXT_NODE
+          ? range.commonAncestorContainer.parentNode
+          : range.commonAncestorContainer;
+
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (!node.nodeValue || node.nodeValue.length === 0) continue;
+          if (!editor.contains(node)) continue;
+          if (range.intersectsNode(node)) {
+            textNodes.push(node);
+          }
+        }
+
+        if (textNodes.length === 0) return false;
+
+        const wrappedSpans = [];
+
+        textNodes.forEach(textNode => {
+          let startOffset = 0;
+          let endOffset = textNode.nodeValue.length;
+
+          if (textNode === range.startContainer) startOffset = range.startOffset;
+          if (textNode === range.endContainer) endOffset = range.endOffset;
+          if (startOffset >= endOffset) return;
+
+          // Split text node to isolate exact selected substring
+          let targetNode = textNode;
+          if (endOffset < targetNode.nodeValue.length) {
+            targetNode.splitText(endOffset);
+          }
+          if (startOffset > 0) {
+            targetNode = targetNode.splitText(startOffset);
+          }
+
+          // If parent is already a single-child styled <span>, update it in place to prevent deep nesting
+          const parent = targetNode.parentNode;
+          if (
+            parent &&
+            parent.tagName === 'SPAN' &&
+            parent !== editor &&
+            parent.childNodes.length === 1 &&
+            parent.firstChild === targetNode
+          ) {
+            parent.style[cssProp] = cssValue;
+            wrappedSpans.push(parent);
+          } else {
+            const span = document.createElement('span');
+            span.style[cssProp] = cssValue;
+            parent.insertBefore(span, targetNode);
+            span.appendChild(targetNode);
+            wrappedSpans.push(span);
+          }
+        });
+
+        if (wrappedSpans.length === 0) return false;
+
+        // Re-select across all styled spans so repeated +/- clicks work immediately
+        const sel = window.getSelection();
+        const newRange = document.createRange();
+        newRange.setStartBefore(wrappedSpans[0]);
+        newRange.setEndAfter(wrappedSpans[wrappedSpans.length - 1]);
+        sel.removeAllRanges();
+        sel.addRange(newRange);
+        savedRange = newRange.cloneRange();
+        return true;
+      }
+
+      function updateToolbarFromCursor() {
+        const tab = getActiveTab();
+        if (!tab) return;
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && editor.contains(sel.anchorNode)) {
+          const el = sel.anchorNode.nodeType === Node.ELEMENT_NODE
+            ? sel.anchorNode
+            : sel.anchorNode.parentElement;
+          if (el && editor.contains(el)) {
+            const computed = window.getComputedStyle(el);
+            const px = Math.round(parseFloat(computed.fontSize));
+            if (!Number.isNaN(px) && px >= 10 && px <= 72) {
+              sizeBtn.textContent = px + 'px';
+              highlightActiveSizeMenu(px);
+            }
+          }
+        }
       }
 
       function applyDirection(dir) {
@@ -1084,17 +1106,139 @@
           dir === 'ltr' ? 'Direction: LTR' : 'Direction: BiDi Auto';
       }
 
+      function findFontEntry(fontValue) {
+        return FONTS.find(f => f.value === fontValue) || FONTS[0];
+      }
+
+      function renderFontMenu(activeVal) {
+        fontMenu.innerHTML = '';
+        FONTS.forEach(f => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'menu-item' + (f.value === activeVal ? ' active' : '');
+          item.style.fontFamily = f.value;
+          item.textContent = f.label;
+          item.addEventListener('mousedown', e => e.preventDefault());
+          item.addEventListener('click', () => {
+            applyFontFamily(f.value);
+            closeAllPopovers();
+          });
+          fontMenu.appendChild(item);
+        });
+      }
+
+      function highlightActiveSizeMenu(activePx) {
+        Array.from(sizeMenu.children).forEach(el => {
+          el.classList.toggle('active', Number(el.dataset.size) === activePx);
+        });
+      }
+
+      function renderSizeMenu(activePx) {
+        sizeMenu.innerHTML = '';
+        FONT_SIZES.forEach(sz => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.dataset.size = String(sz);
+          item.className = 'menu-item' + (sz === activePx ? ' active' : '');
+          item.textContent = sz + 'px';
+          item.addEventListener('mousedown', e => e.preventDefault());
+          item.addEventListener('click', () => {
+            applyFontSize(sz);
+            closeAllPopovers();
+          });
+          sizeMenu.appendChild(item);
+        });
+      }
+
+      function applyFontFamily(family) {
+        const tab = getActiveTab();
+        if (tab) tab.fontFamily = family;
+        const entry = findFontEntry(family);
+        fontBtnLabel.textContent = entry.short;
+        renderFontMenu(family);
+
+        const range = getActiveSelectionRange();
+        if (range) {
+          applyInlineStyleToRange(range, 'fontFamily', family);
+        } else {
+          editor.style.fontFamily = family;
+          editor.querySelectorAll('[style*="font-family"]').forEach(el => {
+            el.style.fontFamily = '';
+          });
+        }
+        scheduleSave();
+      }
+
+      function getCurrentNumericSize() {
+        const parsed = parseInt(sizeBtn.textContent, 10);
+        if (!Number.isNaN(parsed)) return parsed;
+        const tab = getActiveTab();
+        return (tab && tab.fontSize) ? tab.fontSize : 16;
+      }
+
+      function applyFontSize(px) {
+        const clamped = Math.max(10, Math.min(72, Math.round(Number(px) || 16)));
+        const tab = getActiveTab();
+        sizeBtn.textContent = clamped + 'px';
+        highlightActiveSizeMenu(clamped);
+
+        const range = getActiveSelectionRange();
+        if (range) {
+          applyInlineStyleToRange(range, 'fontSize', clamped + 'px');
+        } else {
+          if (tab) tab.fontSize = clamped;
+          editor.style.fontSize = clamped + 'px';
+          // Also clear old inline font-sizes if all styled spans were set to one size or cursor is inside one
+          const styledSpans = Array.from(editor.querySelectorAll('[style*="font-size"]'));
+          if (styledSpans.length > 0) {
+            const uniqueSizes = new Set(styledSpans.map(s => s.style.fontSize));
+            if (uniqueSizes.size === 1) {
+              styledSpans.forEach(s => { s.style.fontSize = ''; });
+            }
+          }
+        }
+        scheduleSave();
+      }
+
+      function applyColor(hex) {
+        const tab = getActiveTab();
+        colorDot.style.background = hex || 'var(--text-primary)';
+        if (hex) customColor.value = hex;
+
+        const range = getActiveSelectionRange();
+        if (range) {
+          applyInlineStyleToRange(range, 'color', hex || '');
+        } else {
+          if (tab) tab.textColor = hex;
+          editor.style.color = hex || '';
+          if (!hex) {
+            editor.querySelectorAll('[style*="color"]').forEach(el => {
+              el.style.color = '';
+            });
+          }
+        }
+        colorPopover.classList.remove('open');
+        scheduleSave();
+      }
+
       function applyTabToEditor() {
         const tab = getActiveTab();
         if (!tab) return;
+        savedRange = null;
         editor.innerHTML = tab.html || '';
-        editor.style.fontFamily = tab.fontFamily || DEFAULT_FONT;
-        editor.style.fontSize = (tab.fontSize || 16) + 'px';
+        const fam = tab.fontFamily || DEFAULT_FONT;
+        const sz = tab.fontSize || 16;
+        editor.style.fontFamily = fam;
+        editor.style.fontSize = sz + 'px';
         editor.style.color = tab.textColor || '';
-        fontFamilySel.value = tab.fontFamily || DEFAULT_FONT;
-        fontSizeSel.value = String(tab.fontSize || 16);
+
+        fontBtnLabel.textContent = findFontEntry(fam).short;
+        renderFontMenu(fam);
+        sizeBtn.textContent = sz + 'px';
+        renderSizeMenu(sz);
+
         colorDot.style.background = tab.textColor || 'var(--text-primary)';
-        customColor.value = /^#[0-9a-f]{6}$/i.test(tab.textColor || '') ? tab.textColor : '#8ab4f8';
+        customColor.value = /^#[0-9a-f]{6}$/i.test(tab.textColor || '') ? tab.textColor : '#ef4444';
         applyDirection(tab.direction || 'auto');
         updateStats();
       }
@@ -1179,66 +1323,6 @@
         tabsBar.appendChild(addBtn);
       }
 
-      function renderLinksDock() {
-        dockCount.textContent = String(state.links.length);
-        linksDock.classList.toggle('collapsed', Boolean(state.dockCollapsed));
-        dockChevron.textContent = state.dockCollapsed ? '▸' : '▾';
-        dockList.innerHTML = '';
-
-        if (!state.links.length) {
-          const empty = document.createElement('div');
-          empty.className = 'dock-empty';
-          empty.textContent = 'No pinned HTTPS links yet. Click "HTTPS Link" to import one.';
-          dockList.appendChild(empty);
-          return;
-        }
-
-        state.links.forEach((item, index) => {
-          const chip = document.createElement('div');
-          chip.className = 'dock-chip';
-
-          const a = document.createElement('a');
-          a.href = item.url;
-          a.textContent = item.label || item.url;
-          a.title = item.url;
-          a.addEventListener('click', (e) => {
-            e.preventDefault();
-            openHttpsUrl(item.url);
-          });
-
-          const domain = document.createElement('span');
-          domain.className = 'chip-domain';
-          try {
-            domain.textContent = new URL(item.url).hostname.replace(/^www\./, '');
-          } catch (_) {}
-
-          const removeBtn = document.createElement('button');
-          removeBtn.className = 'chip-remove';
-          removeBtn.type = 'button';
-          removeBtn.title = 'Remove link';
-          removeBtn.textContent = '×';
-          removeBtn.addEventListener('click', () => {
-            state.links.splice(index, 1);
-            renderLinksDock();
-            scheduleSave();
-          });
-
-          chip.appendChild(a);
-          chip.appendChild(domain);
-          chip.appendChild(removeBtn);
-          dockList.appendChild(chip);
-        });
-      }
-
-      function openHttpsUrl(url) {
-        if (!/^https:\/\//i.test(url)) return;
-        if (isJuce) {
-          window.__JUCE__.backend.emitEvent('openUrl', { url });
-        } else {
-          window.open(url, '_blank', 'noopener,noreferrer');
-        }
-      }
-
       function updateStats() {
         const text = (editor.innerText || '').trim();
         const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
@@ -1246,33 +1330,78 @@
         charCountEl.textContent = text.length + ' chars';
       }
 
-      function hasEditorSelection() {
-        const sel = window.getSelection();
-        return sel && sel.rangeCount > 0 && !sel.isCollapsed && editor.contains(sel.anchorNode);
+      // Plain-text insertion helper (strips all website HTML/CSS on paste or drag-drop)
+      function insertPlainText(rawText) {
+        const clean = (rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        editor.focus();
+        const executed = document.execCommand && document.execCommand('insertText', false, clean);
+        if (!executed) {
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount > 0) {
+            const range = sel.getRangeAt(0);
+            range.deleteContents();
+            const textNode = document.createTextNode(clean);
+            range.insertNode(textNode);
+            range.setStartAfter(textNode);
+            range.collapse(true);
+            sel.removeAllRanges();
+            sel.addRange(range);
+          } else {
+            editor.appendChild(document.createTextNode(clean));
+          }
+        }
       }
 
-      function wrapSelectionWithStyle(styleProp, styleVal) {
-        const sel = window.getSelection();
-        if (!sel || sel.rangeCount === 0 || sel.isCollapsed || !editor.contains(sel.anchorNode)) {
-          return false;
-        }
-        const range = sel.getRangeAt(0);
-        const span = document.createElement('span');
-        span.style[styleProp] = styleVal;
-        try {
-          range.surroundContents(span);
-        } catch (_) {
-          const frag = range.extractContents();
-          span.appendChild(frag);
-          range.insertNode(span);
-        }
-        sel.removeAllRanges();
-        const newRange = document.createRange();
-        newRange.selectNodeContents(span);
-        sel.addRange(newRange);
-        return true;
-      }
+      // ALWAYS paste plain text only — zero website formatting
+      editor.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const clipboard = e.clipboardData || window.clipboardData;
+        const plain = clipboard ? clipboard.getData('text/plain') : '';
+        insertPlainText(plain);
+        updateStats();
+        scheduleSave();
+      });
 
+      // Also strip formatting if user drags text from the built-in browser into the notepad
+      editor.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const plain = e.dataTransfer ? e.dataTransfer.getData('text/plain') : '';
+        if (plain) {
+          insertPlainText(plain);
+          updateStats();
+          scheduleSave();
+        }
+      });
+
+      // Wire up Font & Size popovers (preventDefault on mousedown keeps editor selection intact!)
+      fontBtn.addEventListener('mousedown', e => e.preventDefault());
+      fontBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeAllPopovers(fontMenu);
+        fontMenu.classList.toggle('open');
+      });
+
+      sizeBtn.addEventListener('mousedown', e => e.preventDefault());
+      sizeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeAllPopovers(sizeMenu);
+        sizeMenu.classList.toggle('open');
+      });
+
+      sizeDecBtn.addEventListener('mousedown', e => e.preventDefault());
+      sizeIncBtn.addEventListener('mousedown', e => e.preventDefault());
+      sizeDecBtn.addEventListener('click', () => {
+        const cur = getCurrentNumericSize();
+        const smaller = [...FONT_SIZES].reverse().find(s => s < cur);
+        applyFontSize(smaller !== undefined ? smaller : Math.max(10, cur - 2));
+      });
+      sizeIncBtn.addEventListener('click', () => {
+        const cur = getCurrentNumericSize();
+        const larger = FONT_SIZES.find(s => s > cur);
+        applyFontSize(larger !== undefined ? larger : Math.min(72, cur + 2));
+      });
+
+      // Color swatches
       SWATCHES.forEach(hex => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -1284,25 +1413,10 @@
         swatchGrid.appendChild(btn);
       });
 
-      function applyColor(hex) {
-        const tab = getActiveTab();
-        if (tab) tab.textColor = hex;
-        colorDot.style.background = hex || 'var(--text-primary)';
-        if (hex) customColor.value = hex;
-
-        if (hex && hasEditorSelection()) {
-          document.execCommand('styleWithCSS', false, true);
-          document.execCommand('foreColor', false, hex);
-        } else {
-          editor.style.color = hex || '';
-        }
-        colorPopover.classList.remove('open');
-        scheduleSave();
-      }
-
       colorBtn.addEventListener('mousedown', e => e.preventDefault());
       colorBtn.addEventListener('click', (e) => {
         e.stopPropagation();
+        closeAllPopovers(colorPopover);
         colorPopover.classList.toggle('open');
       });
 
@@ -1310,57 +1424,23 @@
       resetColorBtn.addEventListener('click', () => applyColor(null));
 
       customColor.addEventListener('input', (e) => applyColor(e.target.value));
+
       document.addEventListener('click', (e) => {
-        if (!colorPopover.contains(e.target) && e.target !== colorBtn) {
-          colorPopover.classList.remove('open');
+        if (!e.target.closest('.dropdown-wrap')) {
+          closeAllPopovers();
         }
       });
 
-      fontFamilySel.addEventListener('change', () => {
-        const family = fontFamilySel.value;
-        const tab = getActiveTab();
-        if (tab) tab.fontFamily = family;
-        if (!wrapSelectionWithStyle('fontFamily', family)) {
-          editor.style.fontFamily = family;
-        }
-        scheduleSave();
-      });
-
-      function applyFontSize(px) {
-        const clamped = Math.max(12, Math.min(48, Number(px) || 16));
-        const tab = getActiveTab();
-        if (tab) tab.fontSize = clamped;
-        const opts = Array.from(fontSizeSel.options).map(o => Number(o.value));
-        const nearest = opts.reduce((a, b) => Math.abs(b - clamped) < Math.abs(a - clamped) ? b : a, 16);
-        fontSizeSel.value = String(nearest);
-
-        if (!wrapSelectionWithStyle('fontSize', clamped + 'px')) {
-          editor.style.fontSize = clamped + 'px';
-        }
-        scheduleSave();
-      }
-
-      fontSizeSel.addEventListener('change', () => applyFontSize(fontSizeSel.value));
-      sizeDecBtn.addEventListener('mousedown', e => e.preventDefault());
-      sizeIncBtn.addEventListener('mousedown', e => e.preventDefault());
-      sizeDecBtn.addEventListener('click', () => {
-        const opts = Array.from(fontSizeSel.options).map(o => Number(o.value));
-        const idx = opts.indexOf(Number(fontSizeSel.value));
-        applyFontSize(opts[Math.max(0, idx - 1)]);
-      });
-      sizeIncBtn.addEventListener('click', () => {
-        const opts = Array.from(fontSizeSel.options).map(o => Number(o.value));
-        const idx = opts.indexOf(Number(fontSizeSel.value));
-        applyFontSize(opts[Math.min(opts.length - 1, idx + 1)]);
-      });
-
+      // Rich formatting buttons
       function bindExec(id, cmd, val) {
         const btn = document.getElementById(id);
         btn.addEventListener('mousedown', e => e.preventDefault());
         btn.addEventListener('click', () => {
           editor.focus();
+          restoreSelection();
           document.execCommand('styleWithCSS', false, true);
           document.execCommand(cmd, false, val ?? null);
+          captureSelection();
           scheduleSave();
         });
       }
@@ -1374,10 +1454,12 @@
       btnHighlight.addEventListener('mousedown', e => e.preventDefault());
       btnHighlight.addEventListener('click', () => {
         editor.focus();
+        restoreSelection();
         document.execCommand('styleWithCSS', false, true);
         const currentBg = document.queryCommandValue('hiliteColor');
         const isHighlighted = currentBg && currentBg !== 'transparent' && currentBg !== 'rgba(0, 0, 0, 0)';
-        document.execCommand('hiliteColor', false, isHighlighted ? 'transparent' : 'rgba(197, 138, 249, 0.32)');
+        document.execCommand('hiliteColor', false, isHighlighted ? 'transparent' : 'rgba(239, 68, 68, 0.28)');
+        captureSelection();
         scheduleSave();
       });
 
@@ -1389,122 +1471,8 @@
       });
 
       themeToggle.addEventListener('click', () => {
-        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark', true);
         scheduleSave();
-      });
-
-      dockToggle.addEventListener('click', () => {
-        state.dockCollapsed = !state.dockCollapsed;
-        renderLinksDock();
-        scheduleSave();
-      });
-
-      function openLinkModal() {
-        const sel = window.getSelection();
-        if (sel && sel.rangeCount > 0 && editor.contains(sel.anchorNode)) {
-          savedSelection = sel.getRangeAt(0).cloneRange();
-          linkLabelInput.value = sel.toString().trim();
-        } else {
-          savedSelection = null;
-          linkLabelInput.value = '';
-        }
-        linkUrlInput.value = '';
-        linkError.textContent = '';
-        linkModal.classList.add('open');
-        setTimeout(() => linkUrlInput.focus(), 30);
-      }
-
-      function closeLinkModal() {
-        linkModal.classList.remove('open');
-      }
-
-      function validateHttpsUrl(raw) {
-        const trimmed = (raw || '').trim();
-        if (!trimmed) return { error: 'Please enter an HTTPS URL.' };
-        let parsed;
-        try {
-          parsed = new URL(trimmed);
-        } catch (_) {
-          return { error: 'Invalid URL format. Example: https://example.com' };
-        }
-        if (parsed.protocol !== 'https:') {
-          return { error: 'Only secure https:// links are allowed.' };
-        }
-        return { url: parsed.href };
-      }
-
-      function submitLink(insertInNote) {
-        const check = validateHttpsUrl(linkUrlInput.value);
-        if (check.error) {
-          linkError.textContent = check.error;
-          return;
-        }
-        const url = check.url;
-        const label = linkLabelInput.value.trim() || url.replace(/^https:\/\//i, '');
-
-        if (!state.links.some(l => l.url === url)) {
-          state.links.push({ url, label });
-          state.dockCollapsed = false;
-          renderLinksDock();
-        }
-
-        if (insertInNote) {
-          editor.focus();
-          const sel = window.getSelection();
-          if (savedSelection) {
-            sel.removeAllRanges();
-            sel.addRange(savedSelection);
-          }
-          const a = document.createElement('a');
-          a.className = 'psy-link';
-          a.href = url;
-          a.textContent = label;
-          a.setAttribute('contenteditable', 'false');
-          a.setAttribute('rel', 'noopener noreferrer');
-
-          if (sel && sel.rangeCount > 0 && editor.contains(sel.anchorNode)) {
-            const range = sel.getRangeAt(0);
-            range.deleteContents();
-            range.insertNode(a);
-            const space = document.createTextNode('\u00A0');
-            a.after(space);
-            range.setStartAfter(space);
-            range.collapse(true);
-            sel.removeAllRanges();
-            sel.addRange(range);
-          } else {
-            editor.appendChild(a);
-            editor.appendChild(document.createTextNode(' '));
-          }
-        }
-
-        closeLinkModal();
-        updateStats();
-        scheduleSave();
-      }
-
-      document.getElementById('btnLink').addEventListener('click', openLinkModal);
-      document.getElementById('linkCancel').addEventListener('click', closeLinkModal);
-      document.getElementById('linkPinOnly').addEventListener('click', () => submitLink(false));
-      document.getElementById('linkInsertAndPin').addEventListener('click', () => submitLink(true));
-      linkModal.addEventListener('click', (e) => {
-        if (e.target === linkModal) closeLinkModal();
-      });
-      linkUrlInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') submitLink(true);
-        if (e.key === 'Escape') closeLinkModal();
-      });
-      linkLabelInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') submitLink(true);
-        if (e.key === 'Escape') closeLinkModal();
-      });
-
-      editor.addEventListener('click', (e) => {
-        const a = e.target.closest('a.psy-link, a[href]');
-        if (a && a.href) {
-          e.preventDefault();
-          openHttpsUrl(a.href);
-        }
       });
 
       editor.addEventListener('input', () => {
@@ -1518,28 +1486,17 @@
         if (document.visibilityState === 'hidden') saveNow();
       });
 
-      document.addEventListener('keydown', (e) => {
-        const mod = e.ctrlKey || e.metaKey;
-        if (mod && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          openLinkModal();
-        }
-      });
-
       function hydrate(incoming) {
         if (!incoming || typeof incoming !== 'object') return;
         const base = defaultState();
         state = {
           theme: incoming.theme === 'light' ? 'light' : 'dark',
-          dockCollapsed: Boolean(incoming.dockCollapsed),
           activeTabId: incoming.activeTabId || (incoming.tabs && incoming.tabs[0] && incoming.tabs[0].id) || base.activeTabId,
-          tabs: Array.isArray(incoming.tabs) && incoming.tabs.length ? incoming.tabs : base.tabs,
-          links: Array.isArray(incoming.links) ? incoming.links : []
+          tabs: Array.isArray(incoming.tabs) && incoming.tabs.length ? incoming.tabs : base.tabs
         };
-        applyTheme(state.theme);
+        applyTheme(state.theme, true);
         renderTabs();
         applyTabToEditor();
-        renderLinksDock();
         setSyncStatus(false);
       }
 
@@ -1547,10 +1504,13 @@
         window.__JUCE__.backend.addEventListener('loadState', (incoming) => {
           hydrate(incoming);
         });
-        applyTheme(state.theme);
+        window.__JUCE__.backend.addEventListener('syncViewMode', (payload) => {
+          const mode = (payload && payload.mode) ? payload.mode : 'notes';
+          setViewModeUI(mode, false);
+        });
+        applyTheme(state.theme, false);
         renderTabs();
         applyTabToEditor();
-        renderLinksDock();
         setSyncStatus(false);
         window.__JUCE__.backend.emitEvent('requestState', {});
       } else {

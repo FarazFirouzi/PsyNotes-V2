@@ -72,6 +72,32 @@ juce::String PsyNotesAudioProcessor::getNoteStateJson() const
     return noteStateJson;
 }
 
+void PsyNotesAudioProcessor::setBrowserUrl (const juce::String& url)
+{
+    const juce::ScopedLock sl (stateLock);
+    if (url.isNotEmpty())
+        browserUrl = url;
+}
+
+juce::String PsyNotesAudioProcessor::getBrowserUrl() const
+{
+    const juce::ScopedLock sl (stateLock);
+    return browserUrl;
+}
+
+void PsyNotesAudioProcessor::setViewMode (const juce::String& mode)
+{
+    const juce::ScopedLock sl (stateLock);
+    if (mode == "notes" || mode == "split" || mode == "web")
+        viewMode = mode;
+}
+
+juce::String PsyNotesAudioProcessor::getViewMode() const
+{
+    const juce::ScopedLock sl (stateLock);
+    return viewMode;
+}
+
 void PsyNotesAudioProcessor::setOnStateLoadedCallback (std::function<void()> callback)
 {
     const juce::ScopedLock sl (callbackLock);
@@ -81,8 +107,10 @@ void PsyNotesAudioProcessor::setOnStateLoadedCallback (std::function<void()> cal
 void PsyNotesAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
     juce::XmlElement xml ("PsyNotesState");
-    xml.setAttribute ("version", 1);
+    xml.setAttribute ("version", 2);
     xml.setAttribute ("stateJson", getNoteStateJson());
+    xml.setAttribute ("browserUrl", getBrowserUrl());
+    xml.setAttribute ("viewMode", getViewMode());
     copyXmlToBinary (xml, destData);
 }
 
@@ -92,6 +120,8 @@ void PsyNotesAudioProcessor::setStateInformation (const void* data, int sizeInBy
     if (xml != nullptr && xml->hasTagName ("PsyNotesState"))
     {
         setNoteStateJson (xml->getStringAttribute ("stateJson"));
+        setBrowserUrl (xml->getStringAttribute ("browserUrl", "https://www.google.com"));
+        setViewMode (xml->getStringAttribute ("viewMode", "notes"));
 
         std::function<void()> cb;
         {
