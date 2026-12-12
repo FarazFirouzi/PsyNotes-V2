@@ -45,8 +45,8 @@ private:
     {
         if (onUrlChanged != nullptr && (url.startsWithIgnoreCase ("http://") || url.startsWithIgnoreCase ("https://")))
         {
-            auto cb = onUrlChanged;
-            juce::MessageManager::callAsync ([cb = std::move (cb), url] { cb (url); });
+            auto callback = onUrlChanged;
+            juce::MessageManager::callAsync ([fn = std::move (callback), url] { fn (url); });
         }
     }
 };
